@@ -275,30 +275,162 @@ def test_applications():
     print(f"  BFS遍歷: {' → '.join(bfs_result)}")
 
 
+def interactive_mode():
+    """交互式模式 - 用戶可以自己輸入數字"""
+    print("\n" + "=" * 70)
+    print("🎮 交互式模式 - 自己操作 Stack 和 Queue")
+    print("=" * 70)
+    
+    stack = Stack()
+    queue = Queue()
+    
+    while True:
+        print("\n【主菜單】")
+        print("1. Stack 操作")
+        print("2. Queue 操作")
+        print("3. 查看時間複雜度分析")
+        print("4. 退出")
+        
+        choice = input("\n請選擇 (1-4): ").strip()
+        
+        if choice == "1":
+            stack_menu(stack)
+        elif choice == "2":
+            queue_menu(queue)
+        elif choice == "3":
+            print(TIME_COMPLEXITY_ANALYSIS)
+        elif choice == "4":
+            print("\n👋 再見！")
+            break
+        else:
+            print("❌ 無效選擇，請重試")
+
+
+def stack_menu(stack):
+    """Stack 操作菜單"""
+    while True:
+        print("\n【Stack 操作】")
+        print(f"當前: {stack}")
+        print(f"大小: {stack.size()}, 是否為空: {stack.is_empty()}")
+        print("\n1. 推入 (push)")
+        print("2. 彈出 (pop)")
+        print("3. 查看頂部 (peek)")
+        print("4. 清空")
+        print("5. 返回主菜單")
+        
+        choice = input("\n請選擇 (1-5): ").strip()
+        
+        if choice == "1":
+            try:
+                num = int(input("輸入數字: "))
+                stack.push(num)
+                print(f"✓ 推入 {num}, 現在: {stack}")
+            except ValueError:
+                print("❌ 請輸入有效的數字")
+        
+        elif choice == "2":
+            val = stack.pop()
+            if val is not None:
+                print(f"✓ 彈出 {val}, 現在: {stack}")
+            else:
+                print("❌ Stack 為空，無法彈出")
+        
+        elif choice == "3":
+            val = stack.peek()
+            if val is not None:
+                print(f"✓ 頂部元素: {val}")
+            else:
+                print("❌ Stack 為空")
+        
+        elif choice == "4":
+            stack.items.clear()
+            print("✓ Stack 已清空")
+        
+        elif choice == "5":
+            break
+        
+        else:
+            print("❌ 無效選擇，請重試")
+
+
+def queue_menu(queue):
+    """Queue 操作菜單"""
+    while True:
+        print("\n【Queue 操作】")
+        print(f"當前: {queue}")
+        print(f"大小: {queue.size()}, 是否為空: {queue.is_empty()}")
+        print("\n1. 加入 (enqueue)")
+        print("2. 移除 (dequeue)")
+        print("3. 查看隊頭 (peek)")
+        print("4. 清空")
+        print("5. 返回主菜單")
+        
+        choice = input("\n請選擇 (1-5): ").strip()
+        
+        if choice == "1":
+            try:
+                num = int(input("輸入數字: "))
+                queue.enqueue(num)
+                print(f"✓ 加入 {num}, 現在: {queue}")
+            except ValueError:
+                print("❌ 請輸入有效的數字")
+        
+        elif choice == "2":
+            val = queue.dequeue()
+            if val is not None:
+                print(f"✓ 移除 {val}, 現在: {queue}")
+            else:
+                print("❌ Queue 為空，無法移除")
+        
+        elif choice == "3":
+            val = queue.peek()
+            if val is not None:
+                print(f"✓ 隊頭元素: {val}")
+            else:
+                print("❌ Queue 為空")
+        
+        elif choice == "4":
+            queue.items.clear()
+            print("✓ Queue 已清空")
+        
+        elif choice == "5":
+            break
+        
+        else:
+            print("❌ 無效選擇，請重試")
+
+
 def main():
     """主程序"""
     print("\n" + "=" * 70)
     print("Assignment 1: Stack 和 Queue - 簡潔實現")
     print("=" * 70)
     
-    # 打印時間複雜度分析
-    print(TIME_COMPLEXITY_ANALYSIS)
-    
-    # 執行測試
-    test_stack()
-    test_queue()
-    test_applications()
-    
-    # 總結
-    print("\n" + "=" * 70)
-    print("✅ 完成！")
-    print("=" * 70)
-    print("""
-核心要點:
-  ✓ Stack: 所有操作 O(1)
-  ✓ Queue: 使用 deque，所有操作 O(1)
-  ✓ 千萬不要用 list.pop(0) 實現 Queue!
-    """)
+    while True:
+        print("\n【啟動菜單】")
+        print("1. 自動演示 (查看範例)")
+        print("2. 交互式模式 (自己操作)")
+        print("3. 退出")
+        
+        choice = input("\n請選擇 (1-3): ").strip()
+        
+        if choice == "1":
+            # 自動演示
+            print(TIME_COMPLEXITY_ANALYSIS)
+            test_stack()
+            test_queue()
+            test_applications()
+        
+        elif choice == "2":
+            # 交互式模式
+            interactive_mode()
+        
+        elif choice == "3":
+            print("\n👋 感謝使用！")
+            break
+        
+        else:
+            print("❌ 無效選擇，請重試")
 
 
 if __name__ == "__main__":
